@@ -1,0 +1,540 @@
+{
+  "updatedAt": "2026-12-01",
+  "categories": [
+    {
+      "name": "閱讀學習",
+      "subtitle": "READING & LIBRARY"
+    },
+    {
+      "name": "自主學習平台",
+      "subtitle": "SELF-DIRECTED LEARNING"
+    },
+    {
+      "name": "作業與評量",
+      "subtitle": "LEARNING & ASSESSMENT"
+    },
+    {
+      "name": "程式設計與創作",
+      "subtitle": "CREATE & CODE"
+    },
+    {
+      "name": "校園問卷",
+      "subtitle": "SURVEYS"
+    },
+    {
+      "name": "校務與生活",
+      "subtitle": "SCHOOL SERVICES"
+    },
+    {
+      "name": "教學互動工具",
+      "subtitle": "TEACHING & INTERACTIVE TOOLS"
+    }
+  ],
+  "links": [
+    {
+      "name": "Google Classroom",
+      "url": "https://accounts.google.com/AccountChooser/signinchooser?continue=https%3A%2F%2Fclassroom.google.com%2Fh%3Fhl%3Dzh-TW&flowName=GlifWebSignIn&flowEntry=ServiceLogin#Email=@yzes.tn.edu.tw",
+      "category": "作業與評量",
+      "description": "使用億載 Google 帳號登入課程與作業",
+      "icon": "🏫",
+      "iconUrl": "https://ssl.gstatic.com/classroom/favicon.png",
+      "tags": [
+        "google",
+        "教室",
+        "作業",
+        "億載帳號"
+      ],
+      "featured": true
+    },
+    {
+      "name": "Google 雲端硬碟",
+      "url": "https://drive.google.com/",
+      "category": "作業與評量",
+      "description": "開啟億載 Google 帳號檔案",
+      "icon": "☁️",
+      "iconUrl": "https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png",
+      "tags": [
+        "google",
+        "drive",
+        "雲端"
+      ],
+      "featured": true
+    },
+    {
+      "name": "因材網",
+      "url": "https://adl.edu.tw/",
+      "category": "自主學習平台",
+      "description": "教育部適性學習平台",
+      "icon": "🧭",
+      "iconUrl": "https://adl.edu.tw/favicon.ico",
+      "tags": [
+        "教育部",
+        "適性",
+        "學習"
+      ],
+      "featured": true
+    },
+    {
+      "name": "布可星球",
+      "url": "https://read.tn.edu.tw/",
+      "category": "閱讀學習",
+      "description": "臺南市閱讀闖關平台",
+      "icon": "🪐",
+      "iconUrl": "https://read.tn.edu.tw/images/Favicon.png",
+      "tags": [
+        "閱讀",
+        "闖關"
+      ],
+      "featured": true
+    },
+    {
+      "name": "品學堂",
+      "url": "https://learning.wisdomhall.com.tw/",
+      "category": "閱讀學習",
+      "description": "閱讀理解與學習任務",
+      "icon": "📖",
+      "iconUrl": "https://learning.wisdomhall.com.tw/favicon.ico",
+      "tags": [
+        "閱讀",
+        "品學堂"
+      ],
+      "featured": true
+    },
+    {
+      "name": "學生認證系統",
+      "url": "https://estdpassport.tn.edu.tw/",
+      "category": "校務與生活",
+      "description": "臺南市學生帳號認證服務",
+      "icon": "🪪",
+      "iconUrl": "https://estdpassport.tn.edu.tw/images/title.jpg",
+      "tags": [
+        "帳號",
+        "認證",
+        "openid"
+      ],
+      "featured": true
+    },
+    {
+      "name": "億載圖書館",
+      "url": "https://read.k12ea.gov.tw/213644/library",
+      "category": "閱讀學習",
+      "description": "查詢館藏與閱讀資料",
+      "icon": "📚",
+      "iconUrl": "https://www.yzes.tn.edu.tw/favicon.ico",
+      "tags": [
+        "圖書館",
+        "館藏"
+      ],
+      "featured": true
+    },
+    {
+      "name": "數位閱讀平台",
+      "url": "https://elearning.hcpu.dev/home",
+      "category": "閱讀學習",
+      "description": "線上數位閱讀資源",
+      "icon": "📱",
+      "iconUrl": "https://elearning.hcpu.dev/favicon.ico",
+      "tags": [
+        "電子書",
+        "數位閱讀"
+      ]
+    },
+    {
+      "name": "圖書館電子書庫",
+      "url": "https://sites.google.com/yzes.tn.edu.tw/library/電子書庫",
+      "category": "閱讀學習",
+      "description": "億載圖書館整理的電子書入口",
+      "icon": "📘",
+      "iconUrl": "https://www.gstatic.com/images/branding/productlogos/sites_2026/v3/ico/sites_2026_16dp.ico",
+      "tags": [
+        "電子書",
+        "圖書館"
+      ]
+    },
+    {
+      "name": "臺南市 Hami 書城",
+      "url": "https://api.kollect.com.tw/B2C/edu/entrance",
+      "category": "閱讀學習",
+      "description": "臺南市學生數位閱讀服務",
+      "icon": "📗",
+      "iconUrl": "https://api.kollect.com.tw/img/Hami-icon.ico",
+      "tags": [
+        "電子書",
+        "hami"
+      ]
+    },
+    {
+      "name": "適性閱讀",
+      "url": "https://smartreading.net/v3/index.aspx",
+      "category": "閱讀學習",
+      "description": "SmartReading 適性閱讀平台",
+      "icon": "🧠",
+      "iconUrl": "https://smartreading.net/v3/Content/images/SR.ico",
+      "tags": [
+        "閱讀",
+        "smartreading"
+      ]
+    },
+    {
+      "name": "教育大市集",
+      "url": "https://market.cloud.edu.tw/",
+      "category": "閱讀學習",
+      "description": "教育部數位教材與學習資源",
+      "icon": "🛍️",
+      "iconUrl": "https://market.cloud.edu.tw/assets/images/favicon.ico",
+      "tags": [
+        "教材",
+        "教育部"
+      ]
+    },
+    {
+      "name": "科技化評量",
+      "url": "https://exam2.tcte.edu.tw/teac_school/",
+      "category": "作業與評量",
+      "description": "學習扶助科技化評量",
+      "icon": "📝",
+      "iconUrl": "https://exam2.tcte.edu.tw/favicon.ico",
+      "tags": [
+        "測驗",
+        "評量"
+      ]
+    },
+    {
+      "name": "學生基本學習能力施測",
+      "url": "https://saaassessment.ntcu.edu.tw/",
+      "category": "作業與評量",
+      "description": "基本學習內容標準化評量",
+      "icon": "✅",
+      "iconUrl": "https://saaassessment.ntcu.edu.tw/favicon.ico",
+      "tags": [
+        "測驗",
+        "施測"
+      ]
+    },
+    {
+      "name": "因雄崛起",
+      "url": "https://adl.edu.tw/hero/",
+      "category": "自主學習平台",
+      "description": "遊戲化學習挑戰",
+      "icon": "🦸",
+      "iconUrl": "https://adl.edu.tw/favicon.ico",
+      "tags": [
+        "因材網",
+        "遊戲化"
+      ],
+      "featured": true
+    },
+    {
+      "name": "翰林全國師生網",
+      "url": "https://study.hle.com.tw/",
+      "category": "作業與評量",
+      "description": "翰林線上教材與學習內容",
+      "icon": "📒",
+      "iconUrl": "https://study.hle.com.tw/statics/favicon.0f84e24d.ico",
+      "tags": [
+        "翰林",
+        "教材"
+      ]
+    },
+    {
+      "name": "均一教育平台",
+      "url": "https://www.junyiacademy.org/",
+      "category": "自主學習平台",
+      "description": "免費線上學習資源",
+      "icon": "🎯",
+      "iconUrl": "https://www.junyiacademy.org/favicon.ico",
+      "tags": [
+        "均一",
+        "數學"
+      ]
+    },
+    {
+      "name": "學習吧",
+      "url": "https://www.learnmode.net/",
+      "category": "自主學習平台",
+      "description": "LearnMode 數位學習平台",
+      "icon": "💡",
+      "iconUrl": "https://www.learnmode.net/webpack-compiled/favicon.ico",
+      "tags": [
+        "learnmode",
+        "課程"
+      ]
+    },
+    {
+      "name": "PaGamO",
+      "url": "https://www.pagamo.org/",
+      "category": "自主學習平台",
+      "description": "遊戲化學習與任務平台",
+      "icon": "🗺️",
+      "iconUrl": "https://www.pagamo.org/apple-touch-icon.png",
+      "tags": [
+        "pagamo",
+        "任務"
+      ],
+      "featured": true
+    },
+    {
+      "name": "學生自主學習量表",
+      "url": "https://adl.edu.tw/questionnaire/open/srl",
+      "category": "作業與評量",
+      "description": "自主學習能力問卷",
+      "icon": "📊",
+      "iconUrl": "https://adl.edu.tw/favicon.ico",
+      "tags": [
+        "量表",
+        "因材網"
+      ]
+    },
+    {
+      "name": "電腦課學習平台",
+      "url": "https://sites.google.com/yzes.tn.edu.tw/ogc/首頁",
+      "category": "程式設計與創作",
+      "description": "億載電腦課教材與任務",
+      "icon": "💻",
+      "iconUrl": "https://www.gstatic.com/images/branding/productlogos/sites_2026/v3/ico/sites_2026_16dp.ico",
+      "tags": [
+        "電腦課",
+        "教材"
+      ]
+    },
+    {
+      "name": "Scratch 線上版",
+      "url": "https://scratch.mit.edu/",
+      "category": "程式設計與創作",
+      "description": "積木程式設計與動畫創作",
+      "icon": "🐱",
+      "iconUrl": "https://scratch.mit.edu/favicon.ico",
+      "tags": [
+        "scratch",
+        "程式"
+      ]
+    },
+    {
+      "name": "Draw.io 流程圖",
+      "url": "https://app.diagrams.net/",
+      "category": "程式設計與創作",
+      "description": "製作流程圖與概念圖",
+      "icon": "🔶",
+      "iconUrl": "https://app.diagrams.net/favicon.ico",
+      "tags": [
+        "drawio",
+        "流程圖"
+      ]
+    },
+    {
+      "name": "花蓮打字網",
+      "url": "https://contest.hlc.edu.tw/typing/",
+      "category": "程式設計與創作",
+      "description": "中文與英文打字練習",
+      "icon": "⌨️",
+      "iconUrl": "https://contest.hlc.edu.tw/favicon.ico",
+      "tags": [
+        "打字",
+        "練習"
+      ]
+    },
+    {
+      "name": "智慧魔鏡・臺南 AI 課程",
+      "url": "https://chatai.tn.edu.tw/",
+      "category": "程式設計與創作",
+      "description": "臺南市 AI 學習課程",
+      "icon": "🤖",
+      "iconUrl": "https://chatai.tn.edu.tw/favicon.ico",
+      "tags": [
+        "ai",
+        "人工智慧"
+      ]
+    },
+    {
+      "name": "e-Game 學習樂園",
+      "url": "https://www.egame.kh.edu.tw/login",
+      "category": "程式設計與創作",
+      "description": "U 世代島嶼學習樂園",
+      "icon": "🎮",
+      "iconUrl": "https://www.egame.kh.edu.tw/favicon.ico",
+      "tags": [
+        "遊戲",
+        "egame"
+      ]
+    },
+    {
+      "name": "校園生活問卷",
+      "url": "http://120.116.2.57/life/login.aspx",
+      "category": "校園問卷",
+      "description": "依老師通知時間填寫",
+      "icon": "🗒️",
+      "iconUrl": "https://www.yzes.tn.edu.tw/favicon.ico",
+      "tags": [
+        "生活",
+        "問卷"
+      ],
+      "badge": "依通知開放"
+    },
+    {
+      "name": "學生心理困擾問卷",
+      "url": "http://120.116.2.57/feeling/login.aspx",
+      "category": "校園問卷",
+      "description": "依輔導室通知時間填寫",
+      "icon": "💬",
+      "iconUrl": "https://www.yzes.tn.edu.tw/favicon.ico",
+      "tags": [
+        "心理",
+        "輔導",
+        "問卷"
+      ],
+      "badge": "依通知開放"
+    },
+    {
+      "name": "全民資安素養自評",
+      "url": "https://isafeevent.moe.edu.tw/",
+      "category": "校園問卷",
+      "description": "教育部資安素養活動",
+      "icon": "🛡️",
+      "iconUrl": "https://isafeevent.moe.edu.tw/static/images/isafeevent_banner1920x500px_stop.png",
+      "tags": [
+        "資安",
+        "自評"
+      ]
+    },
+    {
+      "name": "人權環境評估",
+      "url": "http://humrig.tn.edu.tw/",
+      "category": "校園問卷",
+      "description": "依學校通知時間填寫",
+      "icon": "🤝",
+      "iconUrl": "https://www.yzes.tn.edu.tw/favicon.ico",
+      "tags": [
+        "人權",
+        "問卷"
+      ],
+      "badge": "舊系統"
+    },
+    {
+      "name": "114 健康促進問卷",
+      "url": "https://web.a3b6.com.tw/114tn/index.aspx",
+      "category": "校園問卷",
+      "description": "114 年度活動，期限後自動隱藏",
+      "icon": "❤️",
+      "iconUrl": "https://www.yzes.tn.edu.tw/favicon.ico",
+      "tags": [
+        "健康",
+        "問卷"
+      ],
+      "startDate": "2025-01-01",
+      "endDate": "2026-07-31"
+    },
+    {
+      "name": "申請頒獎",
+      "url": "https://forms.gle/afpUpbhuTRHXv3DHA",
+      "category": "校務與生活",
+      "description": "填寫學生校外獲獎資料",
+      "icon": "🏆",
+      "iconUrl": "https://www.gstatic.com/images/branding/productlogos/forms_2026/v2/web-16dp/logo_forms_2026_color_1x_web_16dp.png",
+      "tags": [
+        "頒獎",
+        "表單"
+      ]
+    },
+    {
+      "name": "億載兒童報",
+      "url": "https://www0.yzes.tn.edu.tw/activity_content.asp?id=79",
+      "category": "校務與生活",
+      "description": "閱讀億載兒童報作品",
+      "icon": "📰",
+      "iconUrl": "https://www.yzes.tn.edu.tw/favicon.ico",
+      "tags": [
+        "兒童報",
+        "作品"
+      ]
+    },
+    {
+      "name": "校園行動載具管理規範",
+      "url": "https://www.yzes.tn.edu.tw/",
+      "category": "校務與生活",
+      "description": "查看學生行動載具使用規範",
+      "icon": "📵",
+      "iconUrl": "https://www.yzes.tn.edu.tw/favicon.ico",
+      "tags": [
+        "平板",
+        "手機",
+        "規範"
+      ]
+    },
+    {
+      "name": "窗邊的鳴聲｜學生闖關",
+      "url": "https://claude.ai/artifact/JDVAfLg2bvTG7Azvwx44Ce",
+      "category": "教學互動工具",
+      "description": "配合老師課堂指引，進行課文情境闖關練習",
+      "icon": "📖",
+      "iconUrl": "assets/app-192.png",
+      "tags": [
+        "國語",
+        "五年級",
+        "窗邊的鳴聲",
+        "學生",
+        "闖關",
+        "教學"
+      ],
+      "badge": "學生闖關"
+    },
+    {
+      "name": "AI 海報倫理課",
+      "url": "https://claude.ai/artifact/CnHX2TEB3YxyGienkmVN3w",
+      "category": "教學互動工具",
+      "description": "AI 幫我畫海報，誰要負責？六年級海洋守護者情境討論",
+      "icon": "📖",
+      "iconUrl": "assets/app-192.png",
+      "tags": [
+        "AI",
+        "人工智慧",
+        "倫理",
+        "海報",
+        "海洋守護者",
+        "六年級",
+        "教學"
+      ],
+      "badge": "六年級・AI 倫理"
+    },
+    {
+      "name": "花蓮打字網",
+      "url": "https://contest.hlc.edu.tw/typing/",
+      "category": "自主學習平台",
+      "description": "中文與英文打字練習",
+      "icon": "⌨️",
+      "iconUrl": "https://contest.hlc.edu.tw/favicon.ico",
+      "tags": [
+        "打字",
+        "練習"
+      ]
+    },
+    {
+      "name": "海洋廢棄物 AI 海報設計引導",
+      "url": "https://kids-drawing-studio.m72900024.chatgpt.site/",
+      "category": "教學互動工具",
+      "description": "由家長／監護人操作，陪同孩子整理觀察與海洋倡議想法；請勿自行登入",
+      "icon": "📖",
+      "iconUrl": "assets/app-192.png",
+      "tags": [
+        "AI",
+        "人工智慧",
+        "海洋",
+        "海報",
+        "設計",
+        "PBL",
+        "親子共學",
+        "605",
+        "606"
+      ],
+      "badge": "親子共學"
+    },
+    {
+      "name": "YZESBlock",
+      "url": "https://guinngreen.github.io/YZESBlock/",
+      "category": "程式設計與創作",
+      "description": "億載國小資訊團隊的 YZESBlock 平台",
+      "icon": "🧩",
+      "iconUrl": "assets/yzesblock-pencil.png",
+      "tags": ["YZESBlock", "程式設計", "創作", "億載"]
+    }
+  ]
+}

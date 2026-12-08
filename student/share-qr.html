@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>掃描學習入口｜億載國小</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; color: #3b2001; background: #fffdf8; font-family: system-ui, sans-serif; text-align: center; }
+    main { max-width: 900px; margin: auto; }
+    h1 { color: #456423; font-size: clamp(24px,4vw,36px); margin: 16px 0 8px; }
+    .code { display: block; width: min(72vh, 640px, 100%); height: auto; margin: 12px auto; }
+    a { color: #34511b; overflow-wrap: anywhere; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 20px 0; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; background: #edf4dd; border: 1px solid #456423; border-radius: 10px; }
+    a:focus-visible { outline: 3px solid #174f91; outline-offset: 4px; }
+    @media print { nav { display: none; } .code { width: 140mm; max-width: 100%; } body { background: white; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>億載國小｜學生學習入口</h1>
+    <p>開啟相機 → 掃描 QR Code → 點選連結</p>
+    <img class="code" src="student-learning-qr.png" width="1184" height="1184" alt="學生學習入口 QR Code，亦可使用下方文字連結">
+    <p><a href="https://www0.yzes.tn.edu.tw/student/">https://www0.yzes.tn.edu.tw/student/</a></p>
+    <nav aria-label="分享及下載">
+      <a href="student-learning-qr.png" download>下載圖片</a>
+      <a href="student-learning-qr-A4.pdf" target="_blank" rel="noopener">A4 列印版（PDF，另開分頁）</a>
+      <a href="./">返回學生入口</a>
+    </nav>
+  </main>
+</body>
+</html>

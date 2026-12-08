@@ -1,0 +1,42 @@
+.qr-share { margin: 0 0 16px; color: #3b2001; }
+.qr-share > summary { width: fit-content; max-width: 100%; min-height: 44px; padding: 10px 16px; border: 1px solid #456423; border-radius: 12px; background: #fff; color: #456423; font-weight: 700; cursor: pointer; }
+.qr-share-content { display: flex; gap: 24px; align-items: center; padding: 16px; margin-top: 12px; background: #fff; border: 1px solid #456423; border-radius: 16px; }
+.qr-share-content img { width: 296px; height: auto; max-width: 100%; flex-shrink: 0; }
+.qr-share-content > div { min-width: 0; }
+.qr-share-content h2 { font-size: 22px; }
+.qr-share-content p { margin: 12px 0; }
+.qr-share a { color: #34511b; text-decoration: underline; overflow-wrap: anywhere; }
+.qr-share-downloads { display: flex; flex-wrap: wrap; gap: 12px; }
+.qr-share-downloads a { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border: 1px solid #456423; border-radius: 10px; background: #edf4dd; }
+.qr-share summary:focus-visible, .qr-share a:focus-visible { outline: 3px solid #174f91; outline-offset: 4px; }
+@media (max-width: 700px) { .qr-share-content { flex-direction: column; align-items: stretch; } .qr-share-content img { align-self: center; } }
+.qr-preview { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.qr-preview > a { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #456423; border-radius: 12px; background: white; color: #34511b; text-decoration: none; }
+.qr-preview img { display: block; width: 72px; height: 72px; border-radius: 6px; }
+.qr-preview strong, .qr-preview small { display: block; }
+.qr-preview small { margin-top: 4px; }
+.qr-preview a:focus-visible { outline: 3px solid #174f91; outline-offset: 4px; }
+.header-actions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.header-actions .qr-preview { margin: 0; }
+.header-actions .qr-preview > a { padding: 2px 8px 2px 2px; gap: 4px; }
+.header-actions .qr-preview img { width: 56px; height: 56px; }
+.header-actions .qr-preview small { margin-top: 2px; font-size: 12px; }
+.header-inner { padding-block: 6px; }
+main { padding-top: 12px; }
+.intro { padding: 12px 18px; gap: 14px; }
+.intro h1 { font-size: clamp(26px, 3vw, 32px); }
+.search-panel { padding: 8px 12px; }
+.search-panel label { margin-bottom: 6px; }
+.search-tip { margin: 5px 0 0; }
+.search-box { min-height: 48px; }
+@media (max-width: 760px) {
+  .intro { gap: 10px; padding: 12px; }
+  .header-actions { gap: 8px; }
+  .header-actions .qr-preview span { display: none; }
+  .header-actions .qr-preview > a { padding: 2px; }
+}
+@media (max-width: 400px) {
+  .header-inner { flex-wrap: wrap; }
+  .header-actions { margin-left: auto; }
+  .header-actions .school-link { padding-inline: 6px; }
+}
