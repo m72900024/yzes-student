@@ -1,0 +1,21 @@
+/* 只限第三關獨立預覽：避免平板橫式出現內容被底部裁切。 */
+.mission-layout .orbit-box{height:clamp(360px,45vh,440px)}
+.mission-layout .moon-choice{min-height:64px}
+.mission-layout .choices{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sim-layout{gap:10px}
+.sim-stage{height:clamp(250px,35vh,320px)}
+.observe-moon{min-height:185px;padding:8px}
+.observe-moon svg{width:min(65%,205px)}
+.sim-readout{margin:8px 0;padding:7px;font-size:20px}
+.score-line{margin-top:7px;padding:6px 10px}
+.sim-controls{margin-top:8px}
+.finish-guide{padding:9px 14px;font-size:20px}
+.finish-actions{margin-top:-2px}
+.intro-note{display:none}
+.intro-note.revealed{display:block}
+@media(max-width:1050px){
+  .mission-layout .orbit-box{height:365px}
+  .mission-layout .moon-choice{min-height:60px}
+  .sim-stage{height:270px}
+  .observe-moon{min-height:170px}
+}

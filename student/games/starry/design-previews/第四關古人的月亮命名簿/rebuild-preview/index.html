@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第四關｜古人的月亮命名簿</title>
+  <link rel="stylesheet" href="../../共用平板橫式版型預覽/tablet-game-shell.css">
+  <link rel="stylesheet" href="fourth-game.css">
+</head>
+<body>
+  <main class="tablet-game">
+    <header class="game-header">
+      <img src="../assets/copernicus-guide.png" alt="哥白尼">
+      <div><p>星空有故事・第四關</p><h1>古人的月亮命名簿</h1></div>
+      <div class="game-stats"><div class="stat">戰鬥力<b id="power">0</b></div><div class="stat">任務進度<b id="progress">0 / 8</b></div></div>
+    </header>
+
+    <section class="page split-main active" id="intro">
+      <article class="task-panel"><h2>成為月亮命名家</h2>
+        <div class="reading-card"><p>古人用長久觀察，為月亮不同的模樣留下名字。現在請你像小小天文學家一樣，從故事找出線索。</p></div>
+        <div class="steps">
+          <p><b>01　閱讀故事：</b><span>找出月亮的形狀、時間與方位線索。</span></p>
+          <p><b>02　選擇名稱：</b><span>從兩個名稱中選出正確答案。</span></p>
+          <p><b>03　放置名稱：</b><span>將金色名稱拖到正確月相旁。你也可以先點選名稱，再點選正確的位置。</span></p>
+          <p><b>04　收集戰鬥力：</b><span>完成八個月相，解鎖最後的宇宙任務。</span></p>
+        </div>
+      </article>
+      <div class="art"><img src="copernicus-observatory-v2.png" alt="哥白尼風格天文學家、兩位學生和機器人在星空下觀察月亮"></div>
+    </section>
+
+    <section class="page mission" id="game">
+      <article class="task-panel science-panel"><h2>八個月相命名圖</h2><p class="orbit-note">↺ 逆時針公轉</p>
+        <div class="orbit" id="orbit" aria-label="太陽、地球與八個固定月相位置">
+          <svg viewBox="0 0 660 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <marker id="rayArrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ffd45d"/></marker>
+              <marker id="orbitArrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#8be0ff"/></marker>
+            </defs>
+            <image href="../../月相重新設計預覽/assets/nasa-sun-sdo.jpg" x="290" y="24" width="80" height="80" clip-path="circle(50%)"/>
+            <g stroke="#ffd45d" stroke-width="4" marker-end="url(#rayArrow)"><line x1="180" y1="118" x2="180" y2="148"/><line x1="255" y1="118" x2="255" y2="148"/><line x1="330" y1="118" x2="330" y2="148"/><line x1="405" y1="118" x2="405" y2="148"/><line x1="480" y1="118" x2="480" y2="148"/></g>
+            <circle cx="330" cy="400" r="140" fill="none" stroke="#75cfff" stroke-width="2" stroke-dasharray="8 8"/>
+            <path d="M230 400A100 100 0 0 0 259 471" fill="none" stroke="#8be0ff" stroke-width="4" marker-end="url(#orbitArrow)"/>
+            <path d="M401 471A100 100 0 0 0 430 400" fill="none" stroke="#8be0ff" stroke-width="4" marker-end="url(#orbitArrow)"/>
+            <image href="../../月相重新設計預覽/assets/nasa-earth-pia18033.jpg" x="285" y="355" width="90" height="90" clip-path="circle(50%)"/>
+            <circle cx="330" cy="400" r="45" fill="none" stroke="#dcecff" stroke-width="2"/><text x="330" y="406" text-anchor="middle" fill="white" font-size="18" font-weight="800">地球</text>
+          </svg>
+          <div class="slot-layer" id="slotLayer"></div>
+        </div>
+      </article>
+
+      <article class="task-panel">
+        <h2>哥白尼的觀星線索</h2><div class="reading-card"><p id="story"></p></div>
+        <div class="sky-scene sky-day" id="skyScene"><span class="clock" id="clock"></span><span id="time"></span><span class="sky-moon" id="skyMoon" aria-live="polite"></span><span class="horizon"></span><span class="front-mountains" aria-hidden="true"></span><span class="buildings" aria-hidden="true"></span><span class="directions"><b>東</b><b>南</b><b>西</b></span></div><p class="sky-note" id="skyNote">代表性教學情境；實際位置會隨日期與季節改變。</p>
+        <div class="voice-row"><button id="readStory">🔊 故事</button><button id="readQ">🔊 題目與選項</button><button id="readHint">🔊 操作提示</button><button id="stop">■ 停止</button></div>
+        <p class="hint">這個月相的名稱是？</p><div id="answers" class="answers"></div><p id="hint" class="hint"></p><div id="bank" class="bank"></div><div class="story-nav"><button id="prevStory" class="tool-button">← 上一個故事</button><button id="nextStory" class="tool-button" hidden>下一個月亮故事 →</button></div>
+      </article>
+    </section>
+
+    <section class="page finish" id="finish">
+      <div class="task-panel finish-card">
+        <p class="finish-kicker">✦ 任務完成 ✦</p><h2>恭喜你成為月亮命名家！</h2>
+        <div class="finish-stats"><p>實際最終戰鬥力 <b id="final">0</b></p><p>任務完成進度 <b>8 / 8</b></p><p>八個月相命名成功 ✓</p></div>
+        <p class="finish-copy">恭喜你完成月亮命名任務！現在，一起看看月亮如何在宇宙中旅行。</p>
+        <div id="sim" class="sim">
+          <h2>月亮的 29.5 天旅行</h2>
+          <div class="sim-grid">
+            <article class="sim-panel"><h3>從太空俯視月球公轉</h3>
+              <svg id="simOrbit" viewBox="0 0 660 600" preserveAspectRatio="xMidYMid meet" aria-label="太陽、地球與月球公轉模擬">
+                <defs><marker id="simRay" markerWidth="8" markerHeight="8" refX="4" refY="7" orient="auto"><path d="M0 0L8 0L4 8Z" fill="#ffd45d"/></marker><marker id="simDirection" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#ff7b7b"/></marker><clipPath id="simSunlit"><path id="simSunlitPath"/></clipPath></defs>
+                <image href="../../月相重新設計預覽/assets/nasa-sun-sdo.jpg" x="290" y="24" width="80" height="80" clip-path="circle(50%)"/>
+                <g stroke="#ffd45d" stroke-width="4" marker-end="url(#simRay)"><line x1="180" y1="118" x2="180" y2="148"/><line x1="255" y1="118" x2="255" y2="148"/><line x1="330" y1="118" x2="330" y2="148"/><line x1="405" y1="118" x2="405" y2="148"/><line x1="480" y1="118" x2="480" y2="148"/></g>
+                <circle cx="330" cy="400" r="140" fill="none" stroke="#75cfff" stroke-width="2" stroke-dasharray="8 8"/><path d="M230 400A100 100 0 0 0 259 471M401 471A100 100 0 0 0 430 400" fill="none" stroke="#8be0ff" stroke-width="4" marker-end="url(#orbitArrow)"/>
+                <line id="earthSight" x1="330" y1="400" x2="330" y2="260" stroke="#ff8585" stroke-width="3" stroke-dasharray="8 7" marker-end="url(#simDirection)"/>
+                <image href="../../月相重新設計預覽/assets/nasa-earth-pia18033.jpg" x="285" y="355" width="90" height="90" clip-path="circle(50%)"/><circle cx="330" cy="400" r="45" fill="none" stroke="#dcecff" stroke-width="2"/>
+                <circle id="simMoonDark" cx="330" cy="260" r="28" fill="#071124"/><image id="simMoon" href="../../月相重新設計預覽/assets/nasa-moon-pia00405.jpg" x="302" y="232" width="56" height="56" clip-path="url(#simSunlit)"/>
+              </svg>
+              <p class="sim-note">太陽固定在上方；月球面向太陽的上半部持續受光。</p>
+            </article>
+            <article class="sim-panel observe-panel"><h3>從地球上觀察月亮</h3><div id="observeMoon" class="observe-moon"></div><p class="phase-name" id="phaseName"></p><p class="phase-data">第 <b id="simDay">0.0</b> 天 ・ <b id="simAngle">0</b>° ・ 亮面 <b id="simLit">0</b>%</p><p id="simExplain" class="sim-note"></p></article>
+          </div>
+          <label class="timeline-label" for="simSlider">月相時間軸 <output id="simOutput">第 0.0 天</output></label><input id="simSlider" type="range" min="0" max="29.5" step="0.1" value="0" aria-label="月相時間軸">
+          <div class="sim-controls"><button id="simPlay" class="tool-button">播放</button><button id="simPause" class="tool-button">暫停</button><button id="simReplay" class="tool-button">重新播放</button><button id="simPrev" class="tool-button">上一個月相</button><button id="simNext" class="tool-button">下一個月相</button><button id="simVoice" class="tool-button">語音說明</button><button id="simStop" class="tool-button">停止朗讀</button><button id="returnResults" class="tool-button">返回命名成果</button></div>
+          <p class="sim-footnote">此為理想化教學模型；實際月相週期及觀測時間會略有變化。</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="game-footer"><button id="back">← 返回</button><button id="voice">🔊 語音說明</button><span id="status">閱讀任務說明後開始。</span><button id="forward">開始任務 →</button></footer>
+  </main>
+  <script src="../../月相重新設計預覽/shared-moon-phase.js"></script>
+  <script src="stories.js"></script>
+  <script src="game-interactions.js"></script>
+  <script src="gate-bridge.js"></script>
+</body>
+</html>

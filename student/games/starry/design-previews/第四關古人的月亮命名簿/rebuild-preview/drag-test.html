@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第四關｜拖曳測試</title>
+<style>
+  body{margin:0;min-height:100vh;background:#04142e;color:#effbff;font:600 18px/1.6 system-ui,"Noto Sans TC";display:grid;place-items:center}
+  .app{width:min(920px,calc(100vw - 32px));padding:20px;border:1px solid #83d7ef;border-radius:20px;background:#061938}
+  .head{display:flex;justify-content:space-between;align-items:center;gap:18px}.stats{display:flex;gap:12px}.stats b{display:block;color:#ffe184;font-size:30px}
+  .board{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px;min-height:360px;padding:28px;border-radius:14px;background:#0c2854}.target{display:grid;place-items:center;gap:12px}
+  .moon{width:130px;height:130px;border-radius:50%;background:url('../../月相重新設計預覽/assets/nasa-moon-pia00405.jpg') center/cover}.moon.dark{filter:brightness(.38)}
+  .box{min-width:150px;min-height:50px;border:2px dashed #a4eaff;border-radius:10px;background:#0a2248;color:#effbff;font:800 18px system-ui}.box.hot,.box.selected{border-color:#ffe184;box-shadow:0 0 18px #f2c45d}
+  .tag{display:inline-flex;padding:10px 18px;border:2px solid #fff3a1;border-radius:12px;background:linear-gradient(#fff190,#e89e26);color:#412007;font:900 18px system-ui;touch-action:none;cursor:grab;user-select:none}.tag.selected{outline:3px solid #a4eaff;outline-offset:3px}.tag:active{cursor:grabbing}
+  .drag{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-50%)}.bank{min-height:60px;margin:14px 0;padding:8px;border:2px dashed #c7a45b;border-radius:10px}.hint{min-height:32px;color:#ffe184}.reset{min-height:48px;padding:8px 14px;border:1px solid #91dff0;border-radius:10px;background:#164576;color:#fff;font:800 17px system-ui}
+</style>
+<main class="app">
+  <div class="head"><div><h1>金色名稱拖曳測試</h1><p>可拖曳，也可先點名稱再點命名框。</p></div><div class="stats"><span>戰鬥力<b id="score">0</b></span><span>進度<b id="progress">0 / 1</b></span></div></div>
+  <section class="board"><div class="target"><div class="moon dark"></div><button class="box" data-id="wrong">待命名</button></div><div class="target"><div class="moon"></div><button class="box" data-id="right">待命名</button></div></section>
+  <div class="bank" id="bank"></div><p class="hint" id="hint">請將金色名稱放到你判斷正確的位置。</p><button class="reset" id="reset">重新測試</button>
+</main>
+<script>
+  const bank = document.querySelector('#bank');
+  const hint = document.querySelector('#hint');
+  const score = document.querySelector('#score');
+  const progress = document.querySelector('#progress');
+  const boxes = [...document.querySelectorAll('.box')];
+  let value = 0, done = false, selected = false, drag = null, pointerId = null, moved = false, startX = 0, startY = 0;
+
+  function update(){ score.textContent = value; progress.textContent = done ? '1 / 1' : '0 / 1'; }
+  function tag(){ return bank.querySelector('.tag'); }
+  function clearSelection(){ selected = false; tag()?.classList.remove('selected'); boxes.forEach(box => box.classList.remove('selected')); }
+  function selectTag(){ if(done) return; selected = true; tag()?.classList.add('selected'); boxes.forEach(box => box.classList.add('selected')); hint.textContent = '已選取名稱，請點選你判斷的位置。'; }
+  function createTag(){ bank.replaceChildren(); const button = document.createElement('button'); button.className = 'tag'; button.textContent = '滿月'; button.addEventListener('click', () => { if(!moved) selectTag(); }); button.addEventListener('pointerdown', beginDrag); bank.append(button); }
+
+  function beginDrag(event){
+    if(done || event.button !== 0) return;
+    event.preventDefault();
+    clearSelection(); moved = false; pointerId = event.pointerId; startX = event.clientX; startY = event.clientY;
+    drag = event.currentTarget.cloneNode(true); drag.className = 'tag drag'; document.body.append(drag);
+    event.currentTarget.setPointerCapture(pointerId); follow(event); hint.textContent = '拖曳到命名框後放開。';
+  }
+  function follow(event){
+    if(!drag || event.pointerId !== pointerId) return;
+    if(Math.hypot(event.clientX - startX, event.clientY - startY) > 6) moved = true;
+    drag.style.left = `${event.clientX}px`; drag.style.top = `${event.clientY}px`;
+    boxes.forEach(box => { const r = box.getBoundingClientRect(); const over = event.clientX >= r.left && event.clientX <= r.right && event.clientY >= r.top && event.clientY <= r.bottom; box.classList.toggle('hot', over); });
+  }
+  function finishDrag(event){
+    if(!drag || event.pointerId !== pointerId) return;
+    boxes.forEach(box => box.classList.remove('hot'));
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.box');
+    drag.remove(); drag = null; pointerId = null;
+    if(target) place(target.dataset.id); else { hint.textContent = '沒有放到命名框，名稱已回到原處。'; clearSelection(); }
+    window.setTimeout(() => { moved = false; }, 0);
+  }
+  window.addEventListener('pointermove', follow);
+  window.addEventListener('pointerup', finishDrag);
+  window.addEventListener('pointercancel', finishDrag);
+
+  function place(id){
+    if(done) return;
+    clearSelection();
+    if(id === 'right'){
+      done = true; value += 100; document.querySelector('[data-id="right"]').textContent = '滿月'; bank.textContent = '名稱已固定'; hint.textContent = '正確放置！ +100 分';
+    } else {
+      value = Math.max(0, value - 10); hint.textContent = '放錯位置，−10 分。金色名稱已回到原處，請再試。';
+    }
+    update();
+  }
+  boxes.forEach(box => box.addEventListener('click', () => { if(selected) place(box.dataset.id); }));
+  document.querySelector('#reset').addEventListener('click', () => { value = 0; done = false; selected = false; drag?.remove(); drag = null; pointerId = null; boxes.forEach(box => { box.textContent = '待命名'; box.classList.remove('hot','selected'); }); hint.textContent = '請將金色名稱放到你判斷正確的位置。'; createTag(); update(); });
+  createTag(); update();
+</script>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星空有故事｜中年級宇宙探索</title>
+  <link rel="stylesheet" href="../共用平板橫式版型預覽/tablet-game-shell.css">
+  <link rel="stylesheet" href="integration.css">
+</head>
+<body>
+  <main class="tablet-game course-home">
+    <header class="course-header">
+      <div><p>星空有故事・把宇宙帶回家</p><h1>中年級宇宙探索</h1></div>
+      <div class="course-status" aria-label="目前整合狀態"><span>五關探索</span><strong id="courseProgress">0 / 5</strong></div>
+    </header>
+
+    <p class="course-lead">從兩個探索站自由出發。完成第一至第四關後，再挑戰最後的月亮觀察家任務。</p>
+
+    <section class="stations" aria-label="兩大探索站">
+      <article class="station earth-station">
+        <p class="station-kicker">探索站一</p>
+        <h2>地球與太陽探索站</h2>
+        <p>從相對運動、地球自轉，一路走到太陽系。</p>
+        <div class="gate-list">
+          <button class="gate-card" data-gate="1"><span>第一關</span><strong>到底是誰在動？</strong><small>相對運動與地球自轉</small></button>
+          <button class="gate-card" data-gate="2"><span>第二關</span><strong>宇宙中心大辯論</strong><small>晝夜、宇宙模型與太陽系</small></button>
+        </div>
+      </article>
+
+      <article class="station moon-station">
+        <p class="station-kicker">探索站二</p>
+        <h2>月亮探索站</h2>
+        <p>先觀察月相，再練習從線索說出月亮的名字。</p>
+        <div class="gate-list">
+          <button class="gate-card" data-gate="3"><span>第三關</span><strong>月相觀察實驗室</strong><small>八次月相觀察</small></button>
+          <button class="gate-card" data-gate="4"><span>第四關</span><strong>古人的月亮命名簿</strong><small>閱讀故事、命名與放置</small></button>
+        </div>
+      </article>
+    </section>
+
+    <section class="final-station" aria-label="終極挑戰">
+      <div><p class="station-kicker">最後挑戰</p><h2>第五關・月亮觀察家終極加分挑戰</h2><p>完成前四關後，運用觀察、時間與空間推理，收集額外戰鬥力。</p></div>
+      <button class="primary final-button" data-gate="5" id="gateFive">完成前四關後開啟</button>
+    </section>
+
+    <section class="craft-note" aria-label="課堂手作任務">
+      <h2>手作任務：把宇宙帶回家——我的月相卡</h2>
+      <p>完成探索後，請跟著老師製作自己的月相卡。建議手作時間約 10 分鐘，實際安排由老師現場調整。</p>
+    </section>
+
+    <footer class="course-footer"><a href="../中年級教師驗收總覽/index.html">教師備用入口：自由開啟任一關</a><button id="resetCourse" class="secondary">重新開始全部任務</button></footer>
+    <p class="integration-note">此入口只負責導航與完成標記；各關原有的實際戰鬥力與作答紀錄，仍安全保留在各自的已驗收版本中。</p>
+  </main>
+  <script src="integration.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第一關｜到底是誰在動？</title>
+  <link rel="stylesheet" href="../../共用平板橫式版型預覽/tablet-game-shell.css">
+  <link rel="stylesheet" href="first-game.css">
+  <link rel="stylesheet" href="maze-reference.css">
+</head>
+<body>
+  <main class="tablet-game gate-one">
+    <header class="game-header">
+      <div class="logo-orbit" aria-hidden="true">☉</div>
+      <div><p>星空有故事・第一關</p><h1>到底是誰在動？</h1></div>
+      <div class="game-stats"><div class="stat">戰鬥力<b id="power">0</b></div><div class="stat">任務進度<b id="progress">1 / 5</b></div></div>
+    </header>
+
+    <section id="page-story" class="page active split-main">
+      <article class="task-panel story-panel">
+        <h2>天神的工作日誌</h2>
+        <div class="reading-card"><p>每天，天神都看見太陽從東方升起，再從西方落下。可是，站在地球上的人卻感覺不到自己正在移動。</p><p>究竟是太陽在動，還是我們自己在動？請跟著四位天文科學家，收集觀察線索！</p></div>
+        <div class="story-clue"><b>今日任務</b><span>找出「看起來在動」背後的祕密。</span></div>
+      </article>
+      <aside class="task-panel story-art" id="storyArt" aria-label="天神與四位可愛天文科學家在星空中討論"></aside>
+    </section>
+
+    <section id="page-maze" class="page maze-page">
+      <article class="task-panel maze-board">
+        <div class="maze-heading"><div><h2>四位科學家的相對運動迷宮</h2><p>先點上方人物正在做的事，再沿著路線滑動，推論下方看起來在動的結果。遇到橫線岔路要轉彎，不能直接跳到終點。</p></div><button id="clearActive" class="tool-button">回到目前路線</button></div>
+        <div class="maze-wrap" id="mazeWrap">
+          <div class="start-row" id="starts"></div>
+          <svg id="mazeSvg" viewBox="0 0 800 520" preserveAspectRatio="none" aria-label="相對運動鬼腳圖路線"></svg>
+          <div class="finish-row" id="finishes"></div>
+        </div>
+      </article>
+      <aside class="task-panel maze-side">
+        <h2>觀察紀錄</h2><p class="copy">完成一條路線，就會收集一筆紀錄並播放情境動畫。</p>
+        <div id="recordChips" class="record-chips"></div>
+        <div id="scenario" class="scenario"><div class="scenario-stage" id="scenarioStage"></div><h3 id="scenarioTitle">選擇一條路線開始</h3><p id="scenarioCopy">完成後，可在這裡比較「實際靜止」與「看起來在動」的差別。</p><div class="mini-controls"><button id="scenarioPlay">播放</button><button id="scenarioPause">暫停</button><button id="scenarioReplay">重新播放</button></div></div>
+        <p id="mazeHint" class="hint">請先點選上方一張觀察圖。</p>
+      </aside>
+    </section>
+
+    <section id="page-infer" class="page split-main">
+      <article class="task-panel inference-panel"><h2>科學推論挑戰</h2><div id="questionArea"></div><p id="inferFeedback" class="hint">閱讀題目後，選出你認為最合理的推論。</p></article>
+      <aside class="task-panel evidence-panel"><h2>觀察線索</h2><div id="evidenceList"></div><p class="copy">答對後，四位科學家的「自己正在做什麼」會依序亮起。</p></aside>
+    </section>
+
+    <section id="page-spin" class="page spin-page">
+      <article class="task-panel spin-visual"><h2>地球自轉與太陽視運動</h2><div id="spinSpace" class="spin-space"></div></article>
+      <aside class="task-panel spin-observer"><h2>地球上的觀察者</h2><div id="sunView" class="sun-view"></div><p id="spinReadout" class="copy"></p><div class="mini-controls"><button id="spinPlay">播放</button><button id="spinPause">暫停</button><button id="spinReplay">重新播放</button></div><label class="timeline-label" for="spinSlider">一天時間 <output id="spinTime">12:00</output></label><input id="spinSlider" type="range" min="0" max="24" step="0.1" value="12"></aside>
+    </section>
+
+    <footer class="game-footer"><button id="back">← 返回</button><button id="voice">🔊 語音說明</button><span id="status">從天神的工作日誌開始。</span><button id="toGate2" class="primary">前往第二關・宇宙中心大辯論</button><button id="next" class="primary">開始挑戰</button></footer>
+  </main>
+  <div id="scorePop" aria-live="polite"></div>
+  <script src="first-data.js"></script>
+  <script src="first-game.js?v=20261206a"></script>
+</body>
+</html>

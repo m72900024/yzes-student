@@ -1,0 +1,58 @@
+:root {
+  --navy: #061b3c;
+  --gold: #f6c850;
+  --cyan: #8ee8ff;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(circle at 20% 0, #123f73 0, #061b3c 46%, #031126 100%);
+  color: #eff9ff;
+  font-family: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+}
+
+.course-home { max-width: 1440px; min-height: 100vh; margin: auto; padding: clamp(20px, 3vw, 42px); }
+.course-header { display: flex; justify-content: space-between; gap: 24px; align-items: start; border-bottom: 1px solid #4fbce5; padding-bottom: 18px; }
+.course-header p, .station-kicker { margin: 0; color: var(--cyan); font-weight: 800; }
+.course-header h1 { margin: 4px 0 0; color: #ffe07b; font-size: clamp(34px, 4vw, 52px); line-height: 1.2; }
+.course-status { min-width: 150px; border: 1px solid var(--gold); border-radius: 14px; padding: 10px 16px; text-align: center; }
+.course-status span { display: block; color: #bdeeff; font-weight: 700; }
+.course-status strong { display: block; color: #ffe17d; font-size: clamp(28px, 3.2vw, 42px); }
+.course-lead { margin: 22px 0; font-size: clamp(19px, 2vw, 24px); line-height: 1.7; }
+
+.stations { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.station, .final-station, .craft-note { border: 1px solid #3faed9; border-radius: 18px; background: linear-gradient(145deg, rgba(17, 58, 108, .94), rgba(5, 25, 57, .96)); padding: clamp(18px, 2.5vw, 30px); }
+.station h2, .final-station h2, .craft-note h2 { margin: 6px 0 8px; color: #ffe17d; font-size: clamp(27px, 3vw, 38px); }
+.station > p:not(.station-kicker), .final-station p, .craft-note p { font-size: clamp(18px, 1.8vw, 22px); line-height: 1.65; }
+.gate-list { display: grid; gap: 14px; }
+.gate-card { display: grid; gap: 4px; width: 100%; padding: 17px 19px; border: 1px solid #6cd5f3; border-radius: 14px; background: #09254d; color: #edfaff; text-align: left; cursor: pointer; min-height: 104px; }
+.gate-card:hover, .gate-card:focus-visible { background: #123c70; outline: 3px solid #ffe17d; outline-offset: 2px; }
+.gate-card span { color: #9beeff; font-weight: 900; }
+.gate-card strong { color: #ffe17d; font-size: clamp(22px, 2.2vw, 28px); }
+.gate-card small { color: #d5f4fc; font-size: 17px; }
+
+.final-station { display: flex; align-items: center; justify-content: space-between; gap: 26px; margin-top: 20px; }
+.final-button { flex: 0 0 auto; min-height: 58px; padding: 0 30px; border: 0; border-radius: 12px; background: linear-gradient(#ffe182, #e8a52c); color: #3b2606; font-size: 22px; font-weight: 900; cursor: pointer; }
+.final-button:disabled { filter: grayscale(.7); opacity: .55; cursor: not-allowed; }
+.craft-note { margin-top: 20px; background: rgba(255, 244, 215, .98); color: #352815; border-color: #ffe07b; }
+.craft-note h2 { color: #704a09; }
+.course-footer { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-top: 20px; }
+.course-footer a, .secondary { min-height: 48px; padding: 10px 16px; border: 1px solid #83d8ef; border-radius: 10px; background: #123b6d; color: #f3fcff; font-size: 18px; font-weight: 800; text-decoration: none; cursor: pointer; }
+.integration-note { color: #bdeeff; line-height: 1.55; }
+
+.player-body { height: 100vh; overflow: hidden; }
+.player-bar { height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 18px; background: #061b3c; border-bottom: 1px solid #55c4e9; color: #ffe17d; }
+.player-bar a, .player-bar button { min-height: 38px; padding: 7px 13px; border: 1px solid #75d5ef; border-radius: 9px; background: #123b6d; color: #fff; text-decoration: none; font-weight: 800; cursor: pointer; }
+.player-bar button { border-color: #f6c850; background: linear-gradient(#ffe182, #e6a32b); color: #3c2504; }
+.player-bar strong { font-size: 20px; }
+.player-body iframe { display: block; width: 100%; height: calc(100vh - 58px); border: 0; background: #061b3c; }
+
+@media (max-width: 850px) {
+  .stations { grid-template-columns: 1fr; }
+  .course-header { align-items: flex-start; }
+  .final-station { align-items: stretch; flex-direction: column; }
+  .final-button { width: 100%; }
+  .player-bar { height: auto; flex-wrap: wrap; }
+  .player-body iframe { height: calc(100vh - 116px); }
+}

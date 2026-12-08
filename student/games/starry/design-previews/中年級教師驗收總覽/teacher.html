@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>教師驗收模式</title>
+  <style>html,body{height:100%;margin:0;background:#04142e;font-family:system-ui,"Noto Sans TC",sans-serif}.bar{height:58px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:7px 14px;background:#071d42;border-bottom:1px solid #77d8f4;color:#effbff}.bar strong{color:#ffe184;font-size:19px}.bar span{color:#bdeeff;font-size:15px}.bar button,.bar a{min-height:42px;padding:8px 14px;border:1px solid #86d9ff;border-radius:9px;background:#174d80;color:#effbff;font-weight:800;text-decoration:none;cursor:pointer}.bar .return{margin-left:auto;background:linear-gradient(#f8d274,#e3a638);border-color:#ffe9a6;color:#39250e}iframe{display:block;width:100%;height:calc(100% - 58px);border:0;background:#04142e}</style>
+</head>
+<body>
+  <nav class="bar"><strong id="title">教師驗收</strong><span>獨立測試模式・不累計跨關戰鬥力</span><button id="reset">重新測試本關</button><a class="return" href="index.html">返回教師驗收總覽</a></nav>
+  <iframe id="preview" title="關卡教師驗收預覽"></iframe>
+  <script>
+    const gates={
+      1:{name:'第一關｜到底是誰在動？',url:'../第一關到底是誰在動/rebuild-preview/index.html?reset-demo'},
+      2:{name:'第二關｜宇宙中心大辯論',url:'../第二關宇宙中心大辯論/rebuild-preview/index.html'},
+      3:{name:'第三關｜月相觀察實驗室',url:'../第三關月相觀察實驗室/index.html'},
+      4:{name:'第四關｜古人的月亮命名簿',url:'../第四關古人的月亮命名簿/rebuild-preview/index.html'},
+      5:{name:'第五關｜月亮觀察家',url:'../第五關月亮觀察家終極加分挑戰/rebuild-preview/index.html'}
+    };
+    const id=new URLSearchParams(location.search).get('gate')||'2',gate=gates[id]||gates[2],frame=document.querySelector('#preview');
+    document.querySelector('#title').textContent=gate.name+'・教師驗收';
+    function launch(reset=false){try{sessionStorage.clear()}catch(e){}frame.src=gate.url+(gate.url.includes('?')?'&':'?')+'teacher='+Date.now()+(reset?'&reset=1':'')}
+    document.querySelector('#reset').onclick=()=>launch(true);launch();
+  </script>
+</body>
+</html>

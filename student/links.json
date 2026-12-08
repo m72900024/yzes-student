@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-08",
   "categories": [
     {
       "name": "閱讀學習",
@@ -526,6 +526,26 @@
         "606"
       ],
       "badge": "親子共學"
+    },
+    {
+      "name": "星空有故事｜中年級宇宙探索",
+      "url": "games/starry/design-previews/中年級_第一次課堂實施版_2026-12-06/index.html",
+      "category": "教學互動工具",
+      "description": "五關天文闖關：誰在動、宇宙中心、月相、月亮命名、校園觀察",
+      "icon": "🌙",
+      "iconUrl": "assets/app-192.png",
+      "tags": ["天文", "月相", "自然", "中年級", "闖關", "星空有故事"],
+      "badge": "中年級・天文"
+    },
+    {
+      "name": "星空有故事｜小小宇宙探索家",
+      "url": "games/starry/design-previews/低年級_第一次課堂實施版_2026-12-06/index.html",
+      "category": "教學互動工具",
+      "description": "地球站、月亮站兩站探索，完成後跟著老師做宇宙轉盤",
+      "icon": "🌍",
+      "iconUrl": "assets/app-192.png",
+      "tags": ["天文", "地球", "月亮", "低年級", "闖關", "星空有故事"],
+      "badge": "低年級・天文"
     },
     {
       "name": "YZESBlock",

@@ -1,0 +1,25 @@
+(() => {
+  const $=s=>document.querySelector(s), stories=MoonStories, key='g4-state-v1';
+  const ids=['new','waxC','first','waxG','full','wanG','last','wanC'];
+  let state;
+  const shuffled=()=>[...ids].sort(()=>Math.random()-.5);
+  const fresh=()=>({order:shuffled(),current:0,score:+(sessionStorage.moonLabPower||0),items:Object.fromEntries(ids.map((id,i)=>[id,{id,i,answered:false,placed:false,wrongAnswer:0,wrongPlace:0,answerScore:0,placeScore:0,revealed:false}]))});
+  const load=()=>{try{return JSON.parse(sessionStorage.getItem(key))||fresh()}catch{return fresh()}};
+  const save=()=>{sessionStorage.setItem(key,JSON.stringify(state));sessionStorage.moonLabPower=state.score};
+  const complete=()=>Object.values(state.items).filter(x=>x.placed).length;
+  const item=()=>state.items[state.order[state.current]], index=()=>item().i;
+  const score=(n)=>{state.score=Math.max(0,state.score+n);save();update();pop(n)};
+  const pop=n=>{const e=document.createElement('div');e.className='score-pop '+(n<0?'minus':'plus');e.textContent=(n>0?'+':'')+n;document.body.append(e);setTimeout(()=>e.remove(),900)};
+  const update=()=>{$('#power').textContent=state.score;$('#progress').textContent=complete()+' / 8'};
+  const say=t=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.82;speechSynthesis.speak(u)};
+  const render=()=>{const it=item(),s=stories[it.i],wrong=(it.i+4)%8;$('#story').textContent=s[1];$('#clock').textContent=s[2];$('#time').textContent=s[3];$('#reveal').hidden=!it.revealed;$('#reveal').textContent=it.revealed?'揭曉：'+s[0]+'｜'+s[2]+'，'+s[3]+'的代表情境。實際位置會隨日期及季節改變。':'';$('#nextStory').hidden=true;$('#bank').textContent=it.placed?'名稱已固定。':it.answered?s[0]:'選對後金色名稱會出現在這裡。';if(it.answered){$('#answers').innerHTML='';$('#hint').textContent=it.placed?'本題已完成，可複習或前往下一個故事。':'答對了！拖曳名稱，或點選名稱再點命名框。'}else{$('#answers').innerHTML=[it.i,wrong].sort(()=>Math.random()-.5).map(n=>`<button data-choice="${n}">${stories[n][0]}</button>`).join('');$('#answers').querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.choice));$('#hint').textContent='觀察時間、方位和亮面後，選一個名稱。'}update()};
+  const answer=n=>{const it=item();if(it.answered)return;if(n!==it.i){it.wrongAnswer++;score(-10);$('#hint').textContent='再讀一次故事，想想月亮出現的時間、方位和亮面。';return}it.answered=true;it.answerScore=200;score(200);render()};
+  const place=target=>{const it=item();if(!it.answered||it.placed)return;if(target!==it.i){it.wrongPlace++;score(-10);$('#hint').textContent='放錯位置，扣 10 戰鬥力後可再試。';return}it.placed=true;it.placeScore=100;it.revealed=true;score(100);const slot=$(`.slot[data-i="${target}"]`);if(slot){slot.classList.add('done');slot.querySelector('b').textContent=stories[target][0]}render();if(complete()===8){$('#nextStory').hidden=false;$('#nextStory').textContent='前往結算頁 →'}};
+  $('#orbit').addEventListener('click',e=>{const slot=e.target.closest('.slot');if(slot)place(+slot.dataset.i)});
+  $('#nextStory').onclick=()=>{if(complete()===8){$('#game').classList.remove('active');$('#finish').classList.add('active');$('#final').textContent=state.score;return}state.current=Math.min(7,state.current+1);save();render()};
+  const previous=document.createElement('button');previous.id='prevStory';previous.textContent='← 上一個故事';previous.className='tool-button';$('#nextStory').before(previous);previous.onclick=()=>{state.current=Math.max(0,state.current-1);save();render()};
+  const retry=document.createElement('button');retry.id='retry';retry.textContent='重新挑戰';retry.className='tool-button';$('#back').before(retry);retry.onclick=()=>{if(confirm('確定清除本關紀錄並重新洗牌嗎？')){state=fresh();save();render()}};
+  $('#readStory').onclick=()=>say($('#story').textContent);$('#readQ').onclick=()=>say('題目與選項：'+[...$('#answers').querySelectorAll('button')].map(x=>x.textContent).join('，'));$('#readHint').onclick=()=>say($('#hint').textContent);$('#stop').onclick=()=>speechSynthesis.cancel();
+  $('#forward').addEventListener('click',()=>{speechSynthesis.cancel();render()},{capture:true});$('#back').onclick=()=>{$('#game').classList.remove('active');$('#intro').classList.add('active');$('#forward').hidden=false};
+  state=load();update();
+})();

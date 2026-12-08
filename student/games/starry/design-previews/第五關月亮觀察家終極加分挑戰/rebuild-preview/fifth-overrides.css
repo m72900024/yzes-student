@@ -1,0 +1,61 @@
+/* 第二題是兩個獨立的校園場景，外層不應再覆蓋一層天空遮罩。 */
+#scene.campus-scene:has(.two-scenes)::after { display: none; }
+#scene.campus-scene:has(.two-scenes) { background: none; border: 0; overflow: visible; }
+.moon-name { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 3px; white-space: nowrap; padding: 2px 7px; border-radius: 6px; background: #071d42dd; color: #ffe184; font-weight: 900; }
+.two-scenes { position: relative; z-index: 3; }
+.two-scenes > div { min-height: 430px; position: relative; }
+.two-scenes > div > .campus-scene { min-height: 430px !important; height: 430px; }
+
+/* 第二題聚焦「七天後・上學時」的推理情境；不重複呈現今晚的校園畫面。 */
+#scene.campus-scene:has(.two-scenes) .two-scenes {
+  grid-template-columns: minmax(0, 1fr);
+}
+#scene.campus-scene:has(.two-scenes) .two-scenes > div:first-child {
+  display: none;
+}
+#scene.campus-scene:has(.two-scenes) .two-scenes > div:nth-child(2),
+#scene.campus-scene:has(.two-scenes) .two-scenes > div:nth-child(2) > .campus-scene {
+  width: 100%;
+}
+#scene.campus-scene:has(.two-scenes) .two-scenes > div:nth-child(2) .question-moon {
+  position: absolute;
+  z-index: 5;
+  top: 37%;
+  left: 56%;
+  transform: translate(-50%, -50%);
+}
+#scene.campus-scene:has(.two-scenes) .two-scenes > div:nth-child(2) .scene-note {
+  display: none;
+}
+
+/* 第二題以「圖片＋名稱」呈現月相選項。 */
+#answerArea .phase-option .option-moon {
+  display: block;
+  width: clamp(58px, 7vw, 84px);
+  height: clamp(58px, 7vw, 84px);
+  margin: 0.35rem auto 0.55rem;
+}
+#answerArea .phase-option:has(.option-moon) {
+  min-height: 172px;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+}
+
+/* 第三題：眉月位在夕陽後的西方校園天空。 */
+.crescent-date-scene .crescent-moon {
+  left: 72%;
+  top: 18%;
+}
+.crescent-date-scene::after {
+  background: linear-gradient(to bottom, #3a2c62a8 0%, #8e5570a1 46%, #ee98678c 73%, #ffd08455 100%);
+}
+.crescent-date-scene .moon-name {
+  position: absolute;
+  left: 72%;
+  top: 43%;
+  transform: translateX(-50%);
+  color: #ffe184;
+  font-weight: 900;
+  text-shadow: 0 1px 3px #00132e;
+}
