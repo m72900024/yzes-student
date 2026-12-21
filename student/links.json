@@ -274,6 +274,32 @@
       "featured": true
     },
     {
+      "name": "CoolEnglish 英語線上學習平台",
+      "url": "https://www.coolenglish.edu.tw/",
+      "category": "自主學習平台",
+      "description": "教育部英語線上學習平台",
+      "icon": "🔤",
+      "iconUrl": "https://www.coolenglish.edu.tw/theme/ce/pix/favicon.png",
+      "tags": [
+        "英語",
+        "教育部",
+        "coolenglish"
+      ]
+    },
+    {
+      "name": "TestMyEnglish 英語自主檢測",
+      "url": "https://www.testmyenglish.edu.tw/",
+      "category": "作業與評量",
+      "description": "英語自主檢測系統",
+      "icon": "📝",
+      "iconUrl": "https://www.testmyenglish.edu.tw/theme/image.php/coolengexam/theme/1796875346/favicon",
+      "tags": [
+        "英語",
+        "檢測",
+        "testmyenglish"
+      ]
+    },
+    {
       "name": "學生自主學習量表",
       "url": "https://adl.edu.tw/questionnaire/open/srl",
       "category": "作業與評量",
