@@ -47,6 +47,11 @@
     if (pencilIndex >= 0) {
       iconBox.classList.add("pencil-icon");
       iconBox.style.backgroundPosition = `${(pencilIndex % 6) * 20}% ${Math.floor(pencilIndex / 6) * 20}%`;
+    } else if (item.iconUrl && item.iconStyle === "pencil") {
+      iconBox.classList.add("pencil-icon");
+      iconBox.style.backgroundImage = `url("${item.iconUrl}")`;
+      iconBox.style.backgroundSize = "contain";
+      iconBox.style.backgroundPosition = "center";
     } else if (item.iconUrl) {
       const image = document.createElement("img");
       image.src = item.iconUrl;

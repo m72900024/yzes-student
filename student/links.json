@@ -280,6 +280,7 @@
       "description": "教育部英語線上學習平台",
       "icon": "🔤",
       "iconUrl": "assets/coolenglish-logo.png",
+      "iconStyle": "pencil",
       "tags": [
         "英語",
         "教育部",
@@ -293,6 +294,7 @@
       "description": "英語自主檢測系統",
       "icon": "📝",
       "iconUrl": "assets/testmyenglish-logo.png",
+      "iconStyle": "pencil",
       "tags": [
         "英語",
         "檢測",

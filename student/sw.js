@@ -1,8 +1,8 @@
 "use strict";
-const CACHE = "yzes-student-20261017-header-v1";
+const CACHE = "yzes-student-20261221-pencil";
 const BASE = new URL("./", self.location);
 const ROOT = BASE.pathname;
-const FILES = ["", "index.html", "styles.css?v=accessible-20261007", "app.js?v=accessible-20261007", "pwa.js?v=20261007", "links.json", "manifest.json", "assets/pencil-atlas-clean.png", "assets/app-192.png", "assets/app-512.png", "assets/app-180.png"];
+const FILES = ["", "index.html", "styles.css?v=accessible-20261007", "app.js?v=20261221-pencil", "pwa.js?v=20261007", "links.json", "manifest.json", "assets/pencil-atlas-clean.png", "assets/app-192.png", "assets/app-512.png", "assets/app-180.png"];
 FILES.push("qr-share.css?v=20261017-header", "student-learning-qr.png", "share-qr.html");
 const ALLOWED = new Set(FILES.map(file => new URL(file, BASE).href));
 self.addEventListener("install", event => {
